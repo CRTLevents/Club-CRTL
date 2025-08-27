@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club CTRL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1A1A1A;
+            color: #E0E0E0;
+        }
+        .neon-text {
+            color: #39FF14;
+            text-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14, 0 0 20px #39FF14, 0 0 40px #39FF14;
+        }
+        .btn-neon {
+            border: 2px solid #39FF14;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+        }
+        .btn-neon:hover {
+            background-color: #39FF14;
+            color: #1A1A1A;
+            box-shadow: 0 0 20px #39FF14;
+        }
+        .card-bg {
+            background-color: #2C2C2C;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #39FF14;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .icon-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .icon-container.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .icon-music.animate {
+            animation: fadeInMoveUp 1s forwards;
+        }
+        .icon-energy.animate {
+            animation: fadeInScale 1s forwards;
+        }
+        .icon-unity.animate {
+            animation: fadeInRotate 1s forwards;
+        }
+        @keyframes fadeInMoveUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeInRotate {
+            from { opacity: 0; transform: rotate(45deg); }
+            to { opacity: 1; transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+        <nav class="fixed top-0 left-0 w-full bg-[#1A1A1A] bg-opacity-90 backdrop-blur-sm z-50 py-4 px-8 border-b border-gray-700">
+            <div class="container mx-auto flex justify-between items-center max-w-7xl">
+                <a href="#top" class="text-2xl font-black uppercase tracking-tighter hover:text-[#39FF14] transition-colors duration-300">
+                    <span class="text-[#E0E0E0]">Club</span> <span class="neon-text">CTRL</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#mission" class="text-sm font-bold uppercase hover:text-[#39FF14] transition-colors duration-300">Onze Missie</a>
+                    <a href="#story" class="text-sm font-bold uppercase hover:text-[#39FF14] transition-colors duration-300">De Ontsnapping</a>
+                    <a href="#events" class="text-sm font-bold uppercase hover:text-[#39FF14] transition-colors duration-300">Events</a>
+                    <a href="#dj-ask" class="text-sm font-bold uppercase hover:text-[#39FF14] transition-colors duration-300">Vraag de DJ</a>
+                </div>
+                <button class="btn-neon text-sm font-bold rounded-full py-2 px-4 uppercase hidden md:block">
+                    Tickets
+                </button>
+            </div>
+        </nav>
+
+        <header id="top" class="flex justify-center items-center h-screen text-center">
+            <div>
+                <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter uppercase leading-none">
+                    Club <span class="neon-text">CTRL</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl lg:text-3xl font-bold tracking-widest uppercase">
+                    Press <span class="neon-text">CTRL</span>. Lose Control.
+                </p>
+                <div class="mt-12">
+                    <a href="#mission" id="discoverBtn" class="btn-neon inline-block text-xl md:text-2xl font-bold rounded-full py-3 px-8 uppercase transition-all duration-300">
+                        Ontdek Onze Wereld
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="space-y-24 md:space-y-32">
+            
+            <section id="mission" class="text-center md:text-left">
+                <div class="card-bg rounded-lg shadow-2xl p-8 md:p-12">
+                    <h2 class="text-3xl md:text-4xl font-black uppercase tracking-wider mb-4">Onze Missie</h2>
+                    <p class="text-xl md:text-2xl font-light neon-text leading-tight mb-8">
+                        No egos. No hype. Just pure music, energy, and unity.
+                    </p>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center md:text-left">
+                        <div class="flex flex-col items-center md:items-start icon-container">
+                            <span class="text-5xl mb-2">🤫</span>
+                            <h3 class="text-xl font-bold">No Hype</h3>
+                            <p class="text-gray-400">Bij ons draait het niet om het zien en gezien worden, maar om de rauwe, authentieke ervaring van de nacht.</p>
+                        </div>
+                        <div class="flex flex-col items-center md:items-start icon-container">
+                            <span class="text-5xl mb-2">👯‍♀️</span>
+                            <h3 class="text-xl font-bold">No Ego's</h3>
+                            <p class="text-gray-400">Iedereen is gelijk op de dansvloer, verbonden door een gedeelde passie voor de muziek en de energie.</p>
+                        </div>
+                         <div class="flex flex-col items-center md:items-start icon-container">
+                            <span class="text-5xl mb-2 icon-music">🎵</span>
+                            <h3 class="text-xl font-bold">Pure Music</h3>
+                            <p class="text-gray-400">De plek voor mensen met passie voor melodic techno en tech house. De combinatie van diepe melodieën en strakke ritmes zorgt voor een energieke en pure geluidservaring.</p>
+                        </div>
+                        <div class="flex flex-col items-center md:items-start icon-container">
+                            <span class="text-5xl mb-2 icon-energy">⚡</span>
+                            <h3 class="text-xl font-bold">Pure Energy</h3>
+                            <p class="text-gray-400">Een collectieve, ongeremde energie op de dansvloer voor de ultieme ontsnapping.</p>
+                        </div>
+                        <div class="flex flex-col items-center md:items-start icon-container">
+                            <span class="text-5xl mb-2 icon-unity">🤝</span>
+                            <h3 class="text-xl font-bold">Pure Unity</h3>
+                            <p class="text-gray-400">De gedeelde ervaring van het samenkomen en dansen, speciaal voor werkende Groningers van 30 jaar en ouder.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="story" class="text-center md:text-left">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-12 p-8 rounded-lg">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-black uppercase tracking-wider mb-6">De Ultieme Ontsnapping</h2>
+                        <p class="text-lg md:text-xl font-light leading-relaxed text-gray-300">
+                            Als werkende dertiger weet je hoe het voelt: de druk, de schema's en de verplichtingen. Maar hier, bij Club CTRL, vind je de unieke clubervaring die je de ademruimte geeft die je nodig hebt. Laat de werkweek achter je en laat je meevoeren op de beats. De plek waar passie voor dancemuziek de verbinding maakt.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <div class="relative w-full max-w-sm h-64 md:h-80 card-bg rounded-lg shadow-2xl flex flex-col justify-center items-center">
+                            <span class="absolute text-8xl md:text-9xl font-black neon-text animate-pulse">
+                                CTRL
+                            </span>
+                            <div class="absolute w-48 h-48 border-4 border-dashed rounded-full border-white opacity-20 animate-spin-slow"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="events" class="text-center">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-wider mb-12">Upcoming Events</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-bg rounded-lg shadow-xl p-6">
+                        <h3 class="text-xl font-bold neon-text mb-2">CTRL: The Reset</h3>
+                        <p class="text-gray-400 mb-4">12 oktober | 22:00 - 05:00</p>
+                        <p>De perfecte reset-knop voor je week. Verwacht diepe techno en meeslepende melodieën die je meevoeren.</p>
+                    </div>
+                    <div class="card-bg rounded-lg shadow-xl p-6">
+                        <h3 class="text-xl font-bold neon-text mb-2">CTRL + ALT + ESC</h3>
+                        <p class="text-gray-400 mb-4">9 november | 22:00 - 05:00</p>
+                        <p>Een exclusieve avond om volledig te ontsnappen. Druk op de knoppen en verdwijn in de beat.</p>
+                    </div>
+                    <div class="card-bg rounded-lg shadow-xl p-6">
+                        <h3 class="text-xl font-bold neon-text mb-2">CTRL the Beat</h3>
+                        <p class="text-gray-400 mb-4">14 december | 22:00 - 05:00</p>
+                        <p>Een focus op pure tech house. De energie zal de dansvloer laten exploderen voor een onvergetelijke nacht.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dj-ask" class="text-center card-bg rounded-lg shadow-2xl p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-wider mb-4">Vraag de ✨ DJ</h2>
+                <p class="text-gray-400 mb-6 max-w-3xl mx-auto">
+                    Welke vibe zoek jij? Typ een sfeer of stemming en onze AI-DJ stelt een setlist samen die perfect past bij jouw gevoel.
+                </p>
+                <div class="flex flex-col items-center space-y-4">
+                    <input type="text" id="vibeInput" placeholder="Bijv. 'groovy en opzwepend'" class="w-full md:w-2/3 px-4 py-3 rounded-full bg-[#1A1A1A] text-gray-200 border border-[#39FF14] focus:outline-none focus:border-white">
+                    <button id="generateBtn" class="btn-neon text-lg font-bold rounded-full py-3 px-8 uppercase flex items-center justify-center">
+                        <span id="buttonText">Genereer ✨ Tracksuggesties</span>
+                        <div id="loadingIndicator" class="hidden loading-spinner ml-4"></div>
+                    </button>
+                </div>
+                <div id="playlistContainer" class="mt-8">
+                    <h3 id="playlistTitle" class="text-2xl font-bold neon-text hidden mb-4">Jouw Setlist</h3>
+                    <ul id="playlist" class="space-y-2"></ul>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-24 py-8 border-t border-gray-700">
+            <p class="text-lg font-bold">Club <span class="neon-text">CTRL</span></p>
+            <p class="text-gray-400">De sleutel tot de nacht.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.getElementById('discoverBtn').addEventListener('click', () => {
+            const missionSection = document.getElementById('mission');
+            missionSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('generateBtn').addEventListener('click', async () => {
+            const vibe = document.getElementById('vibeInput').value;
+            const buttonText = document.getElementById('buttonText');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const playlistContainer = document.getElementById('playlistContainer');
+            const playlistTitle = document.getElementById('playlistTitle');
+            const playlist = document.getElementById('playlist');
+
+            if (!vibe) {
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <div class="modal-content">
+                        <h2 class="text-3xl font-bold neon-text mb-4">Fout</h2>
+                        <p class="text-xl text-gray-300">Voer een stemming of sfeer in om een playlist te genereren!</p>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                setTimeout(() => {
+                    document.body.removeChild(modal);
+                }, 3000);
+                return;
+            }
+
+            buttonText.textContent = 'Genereren...';
+            loadingIndicator.classList.remove('hidden');
+            playlistContainer.style.display = 'none';
+            playlist.innerHTML = '';
+            
+            try {
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: `Stel een playlist van 5 nummers samen voor een club genaamd Club CTRL. De sfeer moet zijn: ${vibe}. De muziekstijl moet een mix zijn van melodic techno en tech house. Geef een lijst met de artiest en de tracktitel. Formatteer de reactie als een genummerde lijst met "Artiest - Tracktitel" voor elk nummer. Zorg dat de reactie kort en bondig is.` }] });
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const text = result.candidates[0].content.parts[0].text;
+                
+                const lines = text.split('\n');
+                lines.forEach(line => {
+                    if (line.trim().length > 0) {
+                        const li = document.createElement('li');
+                        li.textContent = line.replace(/^\d+\.\s*/, '');
+                        li.classList.add('text-lg', 'text-gray-300', 'font-light');
+                        playlist.appendChild(li);
+                    }
+                });
+                
+                playlistTitle.classList.remove('hidden');
+                playlistContainer.style.display = 'block';
+
+            } catch (error) {
+                console.error('Fout bij het genereren van de playlist:', error);
+                const li = document.createElement('li');
+                li.textContent = 'Er is een fout opgetreden. Probeer het later opnieuw.';
+                li.classList.add('text-lg', 'text-red-400');
+                playlist.appendChild(li);
+                playlistTitle.classList.remove('hidden');
+                playlistContainer.style.display = 'block';
+            } finally {
+                buttonText.textContent = 'Genereer ✨ Tracksuggesties';
+                loadingIndicator.classList.add('hidden');
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const icons = entry.target.querySelectorAll('.icon-container');
+                    icons.forEach((icon, index) => {
+                        icon.classList.add('animate');
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const missionSection = document.getElementById('mission');
+        observer.observe(missionSection);
+    </script>
+</body>
+</html>
